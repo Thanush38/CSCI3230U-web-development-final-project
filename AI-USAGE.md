@@ -99,3 +99,18 @@ I used ai mostly to give suggestions rather than writing code, however Ai did as
 
 - **What it produced & what I changed:** `It produced variables names, ad the event listeners, however for the main changes themselves AI did not write it but rather explain how to do it and I implemented it. Furthermore I used ai to help with image extraction by asking it to suggest how to correclty path and receive the image files but made sure to impeemnt the main functoins itself. For example ai suggested using using the viarable gifForName and mapping it to the correct gifs which I implemented however ai helped me implement this onto the exercise image blocks. Overall the code was mostly handwritten aside from a few variables and tags which were commented on, such as ExerciseImage and Exercisegifmap but the other code was not ai generated. Ai was mainly used to learn how to implement properties rather than direclty write them in these prompts.`
 
+### #8 - Smart Search (searching exercises by meaning)
+- **Date:** 2026-12-13
+- **Member:** Thanush Dinesh
+- **Tool / model:** ChatGPT (chat.openai.com)
+- **Files:** `scripts/build-index.js`,, `src/search/embed.js`, `src/search/rank.js`, `src/search/rank.test.js`, `src/search/searchWorker.js`, `src/hooks/useSmartSearch.js`, `src/ExerciseList.jsx`, `src/ExerciseList.test.jsx`, `package.json`, 
+- **Prompt (verbatim):**
+
+  ```
+  I want to implement a smart search feature for my exercise app that allows users to search for exercises by meaning, not just by name. I want to use embeddings to achieve this. Can you help me with the following using Transformers.js embeddings?
+  1. Write a build script that generates embeddings for all exercises and saves them to a JSON file.
+  2. Write a search worker that loads the embeddings and performs a semantic search
+  3. Write a ranker that ranks the search results based on similarity to the query
+  ```
+
+- **What it produced & what I changed:** The AI suggested the idea (Transformers.js embeddings) and assisted in writing the build scrip for the embeddings, helping the search worker and the ranker. I added the fallback to the existing search and wrote the tests. 

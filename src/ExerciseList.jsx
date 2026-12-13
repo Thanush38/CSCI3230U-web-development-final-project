@@ -1,7 +1,9 @@
+// Smart search is AI-assisted - see AI-USAGE.md #8
 import { useState } from 'react';
 
 import ExerciseCard from './ExerciseCard.jsx';
 import useExerciseSearch from './hooks/useExerciseSearch.js';
+import useSmartSearch from './hooks/useSmartSearch.js';
 import { highlights } from './highlights.js';
 import { useFavouriteStore } from '../stores/favourites.js';
 import './pages/home/Home.css'
@@ -20,7 +22,22 @@ const MUSCLE_GROUPS = [
 export default function ExerciseList() {
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState('all');
-    const { results, status } = useExerciseSearch(search, category);
+    const [wantsSmart, setWantsSmart] = useState(false);
+
+    // Smart search takes over once its model has loaded. Until then, or if it
+    // fails, the normal name search is used.
+    const query = search.trim();
+    const smartQuery = wantsSmart && category !== 'favourites' ? query : '';
+    const smart = useSmartSearch(smartQuery, category);
+    const isSmart = smart.ready && smartQuery !== '';
+    const byName = useExerciseSearch(isSmart ? '' : search, isSmart ? 'all' : category);
+    const { results, status } = isSmart ? smart : byName;
+
+    function handleSearch(e) {
+        setSearch(e.target.value);
+        // only switch when the user types, so results don't change while they're reading
+        setWantsSmart(smart.ready);
+    }
 
     const favourites = useFavouriteStore((state) => state.saved);
     const loadStatus = status === 'idle' ? 'ok' : status;
@@ -44,7 +61,8 @@ export default function ExerciseList() {
                     id='search'
                     name='search'
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onFocus={smart.load}
+                    onChange={handleSearch}
                     placeholder="Search exercises..." />
                 {search && (
                     <button
