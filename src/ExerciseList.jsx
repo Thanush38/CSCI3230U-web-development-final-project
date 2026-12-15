@@ -36,7 +36,7 @@ export default function ExerciseList() {
     function handleSearch(e) {
         setSearch(e.target.value);
         // only switch when the user types, so results don't change while they're reading
-        setWantsSmart(smart.ready);
+        // setWantsSmart(smart.ready);
     }
 
     const favourites = useFavouriteStore((state) => state.saved);
