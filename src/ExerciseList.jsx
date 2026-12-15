@@ -51,28 +51,36 @@ export default function ExerciseList() {
 
         <section id="search-section" role="search">
             <label htmlFor="search" className="visually-hidden">Search exercises</label>
-            <div className="search-box">
-                <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7" />
-                    <line x1="16.5" y1="16.5" x2="21" y2="21" />
-                </svg>
-                <input
-                    type='search'
-                    id='search'
-                    name='search'
-                    value={search}
-                    onFocus={smart.load}
-                    onChange={handleSearch}
-                    placeholder="Search exercises..." />
-                {search && (
-                    <button
-                        type="button"
-                        className="search-clear"
-                        aria-label="Clear search"
-                        onClick={() => setSearch('')}>
-                        ✕
-                    </button>
-                )}
+            <div className='search-row'>
+                <div className="search-box">
+                    <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                    </svg>
+                    <input
+                        type='search'
+                        id='search'
+                        name='search'
+                        value={search}
+                        onFocus={smart.load}
+                        onChange={handleSearch}
+                        placeholder="Search exercises..." />
+                    {search && (
+                        <button
+                            type="button"
+                            className="search-clear"
+                            aria-label="Clear search"
+                            onClick={() => setSearch('')}>
+                            ✕
+                        </button>
+                    )}
+                    
+                </div>
+                <button
+                    className='toggle-smart'
+                    onClick={() => setWantsSmart(!wantsSmart)}
+                    >{wantsSmart ? "Smart Search Enabled" : "Use Smart Search"}
+                </button>
             </div>
 
             <div className="chip-row" role="group" aria-label="Muscle group">

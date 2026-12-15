@@ -17,7 +17,7 @@ export function rank(exercises, queryVector, query, category) {
             nameMatch: exercise.name.toLowerCase().includes(text),
             score: similarity(vector, queryVector),
         }))
-        .filter((r) => r.nameMatch || r.score >= MIN_SCORE)
+        // .filter((r) => r.nameMatch || r.score >= MIN_SCORE)
         .sort((a, b) => b.nameMatch - a.nameMatch || b.score - a.score)
         // keep every name match, like the normal search does
         .filter((r, i) => r.nameMatch || i < MAX_RESULTS)
