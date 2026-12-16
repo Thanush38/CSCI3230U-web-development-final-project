@@ -33,5 +33,6 @@ Vite prints a local URL (usually <http://localhost:5173>). Open it in your brows
 |---|---|
 | `npm run build` | Builds the production version into `dist/` |
 | `npm test` | Runs the Vitest test suite |
+| `npm run build:index` | Rebuilds `public/exercise-index.json` for the smart search (takes about a minute) |
 
 ---
